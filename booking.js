@@ -70,12 +70,15 @@ el("booking").addEventListener("submit",async event => {
   if (!name || !/^01[016789][0-9]{7,8}$/.test(phone)) {
     notice.textContent = "이름과 휴대폰 번호를 확인해 주세요."; return;
   }
+  if (!el("pushConsent").checked) {
+    notice.textContent = "알람 발송 동의에 체크해 주세요."; return;
+  }
   const button = el("submit");
   button.disabled = true; button.textContent = "예약 중…";
   try {
     if (!attempt || attempt.name !== name || attempt.phone !== phone)
       attempt = {name,phone,code:crypto.randomUUID().replaceAll("-","")};
-    const data = await post({action:"book",name,phone,code:attempt.code,subscription});
+    const data = await post({action:"book",name,phone,code:attempt.code,subscription,pushConsent:true});
     if (!data.ticket_number) throw Error("예약 번호를 확인하지 못했습니다.");
     el("number").textContent = String(data.ticket_number).padStart(3,"0") + "번";
     document.querySelector(".card").hidden = true;
