@@ -15,6 +15,25 @@ function element(tag,cls,value) {
   if (value !== undefined) n.textContent = value;
   return n;
 }
+function actionButton(row,label,action,item) {
+  const button = element("button","secondary",label);
+  button.addEventListener("click",async () => {
+    for (const b of row.querySelectorAll("button")) b.disabled = true;
+    $("adminNotice").textContent = "처리 중…";
+    try {
+      const result = await api(action,item.id);
+      await refresh();
+      $("adminNotice").textContent = action === "remove_finished" ? "예약을 삭제했습니다." :
+        result.notified === false ? "예약을 취소하고 삭제했습니다. 등록된 알림이 없어 알림은 보내지 못했습니다." :
+        "알림 전송이 접수되어 예약을 삭제했습니다.";
+    } catch (e) {
+      try { await refresh(); } catch {}
+      $("adminNotice").textContent = e.message;
+      for (const b of row.querySelectorAll("button")) b.disabled = false;
+    }
+  });
+  row.append(button);
+}
 function render(items) {
   const list = $("list"); list.replaceChildren();
   if (!items.length) { list.append(element("p","","아직 예약이 없습니다.")); return; }
@@ -24,21 +43,22 @@ function render(items) {
     const details = element("div","details");
     details.append(element("div","",item.name),element("div","small",item.phone));
     row.append(details);
-    if (item.status !== "pending") row.append(element("span","small","처리 완료"));
-    else if (item.push_status === "sent") row.append(element("span","small","알림 요청 완료"));
+    if (item.push_status === "sent") {
+      row.append(element("span","small","알림 요청 완료"));
+      actionButton(row,"목록에서 제거","remove_finished",item);
+    }
     else if (item.push_status === "sending") row.append(element("span","small","알림 확인 중"));
-    else if (item.push_status === "unsubscribed" || item.push_status === "expired")
-      row.append(element("span","small","크롬 알림 허용 필요"));
+    else if (item.status === "cancelled") {
+      row.append(element("span","small","취소됨"));
+      if (item.push_status === "failed" || item.push_status === "pending") actionButton(row,"취소 알림 재시도","cancel_push",item);
+      else if (item.push_status === "expired" || item.push_status === "unsubscribed") actionButton(row,"목록에서 제거","remove_finished",item);
+    }
+    else if (item.status !== "pending") row.append(element("span","small","처리 완료"));
     else {
-      const call = element("button","secondary","호출 · 크롬 알림");
-      call.addEventListener("click",async () => {
-        call.disabled = true; $("adminNotice").textContent = "알림 전송 중…";
-        try {
-          await api("send_push",item.id);
-          await refresh(); $("adminNotice").textContent = "크롬 알림 전송을 요청했습니다.";
-        } catch (e) { $("adminNotice").textContent = e.message; call.disabled = false; }
-      });
-      row.append(call);
+      if (item.push_status === "unsubscribed" || item.push_status === "expired")
+      row.append(element("span","small","브라우저 알림 허용 필요"));
+      else actionButton(row,"알림 보내기","send_push",item);
+      actionButton(row,"취소","cancel_push",item);
     }
     list.append(row);
   }
@@ -63,3 +83,4 @@ $("logout").addEventListener("click",() => {
   password = ""; $("list").replaceChildren(); $("qr").replaceChildren();
   $("panel").hidden = true; $("loginCard").hidden = false; $("password").focus();
 });
+
