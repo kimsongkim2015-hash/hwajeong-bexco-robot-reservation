@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>화정초 로봇 체험 예약</title><link rel="stylesheet" href="./style.css">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#315efb"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body><main class="wrap narrow">
-<header><div class="badge">BEXCO · 화정초등학교</div><h1>로봇 체험 예약</h1><p>체험 순서를 알려 드리기 위해 크롬 알림 허용이 필요합니다.</p></header>
+<header><div class="badge">BEXCO · 화정초등학교</div><h1>로봇 체험 예약</h1><p>체험 순서를 알려 드리기 위해 브라우저 알림 허용이 필요합니다.</p></header>
 <section class="card">
 <h2>체험 기기 안내</h2><div class="devices"><span>Tello</span><span>Neo2</span><span>Mabot</span></div>
 <p>체험 기기는 현장에서 안내해 드립니다.</p>
-<button type="button" id="enablePush">크롬 알림 허용하고 예약 준비</button>
+<button type="button" id="enablePush" disabled>알림 허용하고 예약 준비</button>
 <p id="pushNotice" role="status" aria-live="polite"></p>
 <form id="booking" hidden>
 <label>이름<input id="name" autocomplete="name" maxlength="60" required placeholder="이름을 입력하세요"></label>
@@ -20,7 +22,7 @@
 </form>
 <p id="notice" role="status" aria-live="polite"></p>
 </section>
-<section class="card" id="result" hidden><div class="badge">예약 완료</div><h2>예약 번호</h2><div class="ticket" id="number"></div><p>체험 순서가 되면 이 기기의 크롬 알림으로 알려 드립니다.</p><button id="again" class="secondary">새 예약</button></section>
+<section class="card" id="result" hidden><div class="badge">예약 완료</div><h2>예약 번호</h2><div class="ticket" id="number"></div><p>체험 순서가 되면 이 기기의 브라우저 알림으로 알려 드립니다.</p><button id="again" class="secondary">새 예약</button></section>
 <footer>make by 김규빈</footer>
 </main><script src="./config.js"></script><script src="./booking.js"></script></body></html>
 
