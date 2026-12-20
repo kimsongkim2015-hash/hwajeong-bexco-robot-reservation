@@ -2,16 +2,38 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>화정초 예약 관리자</title><link rel="stylesheet" href="./style.css">
+<style>
+.super-entry{margin-top:18px}.super-entry button{width:100%}
+.super-panel{margin-top:18px}.super-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.super-table{width:100%;border-collapse:collapse;font-size:14px}.super-table th,.super-table td{padding:9px 7px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+.super-table button{padding:7px 10px;margin:2px}.super-section{overflow-x:auto;margin:16px 0}
+.super-note{min-height:1.5em;color:#b42318}
+</style>
 </head><body><main class="wrap">
 <header><div class="badge">BEXCO · 관리자 전용</div><h1>예약 관리</h1></header>
-<section class="card" id="loginCard"><h2>관리자 로그인</h2>
+<section class="card" id="loginCard"><h2>방 관리자 로그인</h2>
 <form id="login"><label>비밀번호<input type="password" id="password" autocomplete="current-password" required></label><button id="loginButton">로그인</button></form>
 <p id="loginNotice" role="status"></p></section>
+<div class="super-entry"><button type="button" id="showSuper" class="secondary">최고 관리자 로그인</button></div>
+<section class="card super-panel" id="superLoginCard" hidden>
+<h2>최고 관리자 로그인</h2>
+<form id="superLogin">
+<label>관리자 이름<input id="superName" value="슈퍼" readonly></label>
+<label>비밀번호<input id="superPassword" type="password" autocomplete="current-password" required></label>
+<button id="superLoginButton">최고 관리자 로그인</button>
+</form><p id="superLoginNotice" class="super-note" role="status"></p>
+</section>
+<section class="card super-panel" id="superPanel" hidden>
+<h2>최고 관리자 대시보드</h2>
+<div class="super-toolbar"><button id="superRefresh" class="secondary">새로고침</button><button id="superChangePassword" class="secondary">비밀번호 변경</button><button id="superLogout" class="secondary">로그아웃</button></div>
+<p id="superNotice" class="super-note" role="status" aria-live="polite"></p>
+<div class="super-section"><h3>전체 방</h3><div id="superRooms"></div></div>
+<div class="super-section"><h3>전체 예약</h3><div id="superReservations"></div></div>
+</section>
 <div id="panel" hidden><div class="grid">
 <section class="card"><h2>예약 목록</h2><p>알림 전송이 접수되면 예약 정보가 자동 삭제됩니다. 취소하면 취소 안내를 보냅니다.</p>
 <button id="refresh" class="secondary">새로고침</button><p id="adminNotice" role="status" aria-live="polite"></p><div id="list"></div></section>
 <aside class="card"><h2>예약 페이지 공유</h2><p>방문객이 이 QR을 찍으면 예약 페이지가 열립니다.</p><div id="qr"></div><a id="shareLink">예약 페이지 열기</a></aside>
 </div><button id="logout" class="secondary">로그아웃</button></div>
 <footer>make by 김규빈</footer>
-</main><script src="./config.js"></script><script src="./qr.js"></script><script src="./admin.js"></script></body></html>
-
+</main><script src="./config.js"></script><script src="./qr.js"></script><script src="./admin.js"></script><script src="./super-admin.js"></script></body></html>
